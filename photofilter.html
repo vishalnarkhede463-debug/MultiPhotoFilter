@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Image Effects Demo</title>
+
+<style>
+
+body{
+background:#121212;
+color:white;
+font-family:Arial;
+text-align:center;
+padding-top:40px;
+}
+
+h1{
+margin-bottom:20px;
+}
+
+.image-box{
+width:450px;
+height:300px;
+margin:auto;
+border:3px solid gray;
+border-radius:10px;
+overflow:hidden;
+
+/* TWO IMAGES OVERLAP */
+background-image:
+linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)),
+url("img/ironman.jpg"),
+url("img/images.jpg");
+
+background-size:contain;
+background-position:center;
+background-repeat:no-repeat;
+
+/* DEFAULT EFFECTS */
+background-blend-mode:overlay;
+filter:brightness(110%) contrast(110%) saturate(130%);
+
+/* ANIMATION */
+transition:all 0.5s;
+animation:glow 3s infinite alternate;
+}
+
+/* HOVER ZOOM */
+.image-box:hover{
+transform:scale(1.05);
+}
+
+/* GLOW EFFECT */
+@keyframes glow{
+from{box-shadow:0 0 10px #00ffff;}
+to{box-shadow:0 0 30px #ff00ff;}
+}
+
+button{
+margin:5px;
+padding:8px 12px;
+border:none;
+border-radius:5px;
+background:#2196f3;
+color:white;
+cursor:pointer;
+font-size:14px;
+}
+
+button:hover{
+background:#0b7dda;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>Image Blend & Effects Demo</h1>
+
+<div class="image-box" id="box"></div>
+
+<br>
+
+<button onclick="blend('normal')">Normal</button>
+<button onclick="blend('multiply')">Multiply</button>
+<button onclick="blend('screen')">Screen</button>
+<button onclick="blend('overlay')">Overlay</button>
+<button onclick="blend('darken')">Darken</button>
+<button onclick="blend('lighten')">Lighten</button>
+
+<br><br>
+
+<button onclick="effect('grayscale(100%)')">Grayscale</button>
+<button onclick="effect('sepia(80%)')">Sepia</button>
+<button onclick="effect('blur(3px)')">Blur</button>
+<button onclick="effect('hue-rotate(90deg)')">Hue</button>
+<button onclick="effect('brightness(120%) contrast(120%)')">Bright</button>
+
+<script>
+
+function blend(mode){
+document.getElementById("box").style.backgroundBlendMode = mode;
+}
+
+function effect(type){
+document.getElementById("box").style.filter = type;
+}
+
+</script>
+
+</body>
+</html>
