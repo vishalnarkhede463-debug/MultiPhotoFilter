@@ -64,7 +64,7 @@ You can click buttons to apply different **blend modes** and **image effects** d
 
 **Vishal Narkhede**
 ---
-**Follow me for more on instagram**:@cyber_vishucodex
+**Follow me for more on instagram**:@jerry_boy_658
 ---
 
 ⭐ If you like this project, consider giving it a **star** on GitHub!
